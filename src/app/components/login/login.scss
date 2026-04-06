@@ -1,0 +1,225 @@
+// Variáveis de Cores
+$bg-body: #050a14;
+$bg-container: #0f172a; // Escuro do painel direito
+$primary-gradient: linear-gradient(135deg, #a78bfa 0%, #6d28d9 100%);
+$text-light: #f1f5f9;
+$text-dark: #cbd5e1;
+$border-color: #334155;
+$btn-secondary-hover: #1e293b;
+
+
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-width: 100vw;
+  background-color: $bg-body;
+  color: $text-light;
+  padding: 20px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 1100px;
+  background-color: $bg-container;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+// ==============================
+// PAINEL 
+// ==============================
+.panel {
+  flex: 1 1 30%; // Ocupa cerca de 55% do container
+  padding: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .auth-box {
+    width: 100%;
+    max-width: 450px;
+  }
+
+  .auth-tabs {
+    display: flex;
+    background-color: #1e293b;
+    border-radius: 30px;
+    padding: 5px;
+    margin-bottom: 30px;
+
+    button {
+      flex: 1;
+      background: none;
+      border: none;
+      color: $text-dark;
+      padding: 12px;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.3s;
+
+      &.active {
+        background-color: #6d28d9; // Cor do Entrar
+        color: $text-light;
+      }
+    }
+  }
+
+  // Estilização do Formulário
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      input {
+        width: 100%;
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(12, 2, 2, 0.1);
+        border-radius: 8px;
+        padding: 15px 15px 15px 45px; // Padding esquerdo maior para o ícone
+        color: $text-light;
+        font-size: 0.9rem;
+
+        &:focus {
+          outline: none;
+          border-color: #a78bfa;
+          background-color: rgba(255, 255, 255, 0.08);
+        }
+      }
+
+      .icon-input {
+        position: absolute;
+        left: 15px;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 1.1rem;
+      }
+
+      .icon-password-eye {
+        position: absolute;
+        right: 15px;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+      }
+    }
+  }
+
+  // Botões
+  .btn-primary {
+    background: linear-gradient(90deg, #6d28d9, #4c1d95);
+    color: $text-light;
+    border: none;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: opacity 0.3s;
+
+    &:hover {
+      opacity: 0.9;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .forgot-password {
+    display: block;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    margin-top: 15px;
+
+    &:hover {
+      color: $text-light;
+    }
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 0.8rem;
+
+    &::before, &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    span {
+      padding: 0 15px;
+    }
+  }
+
+  .alternative-logins {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: $text-light;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.3s;
+
+      &:hover {
+        background-color: $btn-secondary-hover;
+      }
+
+      .g-icon {
+        font-weight: 700;
+        color: #f1f5f9; // Pode usar a cor original do Google se quiser
+      }
+    }
+  }
+}
+
+// ==============================
+// RESPONSIVIDADE
+// ==============================
+@media (max-width: 900px) {
+  .login-container {
+    flex-direction: column; // Coloca um painel sobre o outro em telas menores
+  }
+  
+  .left-panel {
+    padding: 30px;
+  }
+  
+  .right-panel {
+    padding: 40px;
+  }
+}

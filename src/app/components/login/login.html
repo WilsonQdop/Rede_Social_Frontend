@@ -1,0 +1,67 @@
+<main class="login-wrapper">
+  <div class="login-container">
+
+
+    <section class="panel">
+      <div class="auth-box">
+        
+        <div class="auth-tabs">
+          <button class="active">
+            <span class="icon-login"></span> Entrar
+          </button>
+          <button type="button" routerLink="/register">
+            <span class="icon-register"></span> Criar Conta
+          </button>
+        </div>
+
+        <form #loginForm="ngForm" (ngSubmit)="onSubmit()">
+          <div class="input-group">
+            <label class="icon-input" for="user"></label>
+            <input 
+              type="text" 
+              id="user" 
+              name="email" 
+              placeholder="Usuário ou email"
+              [(ngModel)]="loginData.email"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label class="icon-input" for="pass"></label>
+            <input 
+              type="password" 
+              id="pass" 
+              name="password" 
+              placeholder="Senha"
+              [(ngModel)]="loginData.password"
+              required
+            />
+            <button type="button" class="icon-password-eye"></button>
+          </div>
+
+          <button type="submit" class="btn-primary" [disabled]="!loginForm.valid">
+            <span class="icon-arrow">➜</span> Entrar
+          </button>
+        </form>
+
+        <a href="#" class="forgot-password">Esqueceu sua senha?</a>
+
+        <div class="divider">
+          <span>OU</span>
+        </div>
+
+        <div class="alternative-logins">
+          <button class="btn-secondary google">
+            <span class="icon-alternative g-icon"></span> Entrar com Google
+          </button>
+          <button class="btn-secondary guest">
+            <span class="icon-alternative"></span> Entrar como Convidado
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</main>

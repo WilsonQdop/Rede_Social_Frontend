@@ -1,0 +1,94 @@
+<main class="login-wrapper">
+  <div class="login-container">
+    <section class="panel">
+      <div class="auth-box">
+        
+        <div class="auth-tabs">
+          <button type="button" routerLink="/">
+            Entrar
+          </button>
+          <button type="button" class="active" routerLink="register">
+            Criar Conta
+          </button>
+        </div>
+
+        <form #registerForm="ngForm" (ngSubmit)="onRegister()">
+          
+          <div class="input-field">
+            <label for="name">Nome Completo</label>
+            <div class="input-group">
+              <label class="icon-input" for="name">👤</label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                placeholder="Como quer ser chamado?"
+                [(ngModel)]="registerData.name"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="input-field">
+            <label for="email">E-mail</label>
+            <div class="input-group">
+              <label class="icon-input" for="email">✉️</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                placeholder="seu@email.com"
+                [(ngModel)]="registerData.email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="input-field">
+    <label for="pass">Senha</label>
+    <div class="input-group">
+      <label class="icon-input" for="pass">🔒</label>
+      <input 
+        type="password" 
+        id="pass" 
+        name="password" 
+        placeholder="Mínimo 6 caracteres"
+        [(ngModel)]="registerData.password"
+        required
+      />
+    </div>
+  </div>
+
+  <div class="input-field">
+    <label for="confirmPass">Confirmar Senha</label>
+    <div class="input-group">
+      <label class="icon-input" for="confirmPass">🛡️</label>
+      <input 
+        type="password" 
+        id="confirmPass" 
+        name="confirmPassword" 
+        placeholder="Repita sua senha"
+        [(ngModel)]="confirmPassword"
+        required
+      />
+    </div>
+    @if (confirmPassword && !passwordsMatch()) {
+      <small class="helper-text" style="color: #ef4444;">As senhas não coincidem.</small>
+    }
+  </div>
+
+  <button 
+    type="submit" 
+    class="btn-primary" 
+    [disabled]="!registerForm.valid || !passwordsMatch()"
+  >
+    Criar minha conta
+  </button>
+        </form>
+
+    
+
+      </div>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,162 @@
+// Variáveis de Cores Syncrohub
+$bg-body: #050a14;
+$bg-container: #0f172a;
+$primary-gradient: linear-gradient(135deg, #a78bfa 0%, #6d28d9 100%);
+$text-light: #f1f5f9;
+$text-dark: #cbd5e1;
+$btn-secondary-hover: #1e293b;
+
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: $bg-body;
+  color: $text-light;
+  padding: 20px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 500px; // Mais estreito para formulários centralizados
+  background-color: $bg-container;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.panel {
+  padding: 40px;
+
+  .auth-tabs {
+    display: flex;
+    background-color: #1e293b;
+    border-radius: 30px;
+    padding: 5px;
+    margin-bottom: 35px;
+
+    button {
+      flex: 1;
+      background: none;
+      border: none;
+      color: $text-dark;
+      padding: 12px;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &.active {
+        background-color: #6d28d9;
+        color: white;
+        box-shadow: 0 4px 15px rgba(109, 40, 217, 0.4);
+      }
+    }
+  }
+}
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: $text-dark;
+  }
+
+  .input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    input {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 14px 14px 14px 45px;
+      color: white;
+      transition: all 0.3s;
+
+      &:focus {
+        outline: none;
+        border-color: #a78bfa;
+        background-color: rgba(255, 255, 255, 0.07);
+        box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.1);
+      }
+    }
+
+    .icon-input {
+      position: absolute;
+      left: 15px;
+      opacity: 0.5;
+    }
+
+    .icon-password-eye {
+      position: absolute;
+      right: 15px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      opacity: 0.5;
+      &:hover { opacity: 1; }
+    }
+  }
+}
+
+.btn-primary {
+  width: 100%;
+  background: $primary-gradient;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: transform 0.2s;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.divider {
+  text-align: center;
+  margin: 25px 0;
+  position: relative;
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 0.8rem;
+
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  &::before { left: 0; }
+  &::after { right: 0; }
+}
+
+.btn-secondary {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  &:hover { background: $btn-secondary-hover; }
+}
